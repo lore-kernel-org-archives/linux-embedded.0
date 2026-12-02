@@ -1,115 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1794784936;
-	b=vgz6+3egYWihX9drNJnZnTOkhOqGP/rMtBdN3+zqrOue6Y0kaqCgUYUETz5JqMKnEDI3
-	 03CJsWdfB3ztLSB0GVltlkHPk6MB3r5sxHXktZltdroDCDPnb04l9V3OQd+etqRMyL0UB
-	 CYFpbHRriZKgZ8379aHnd5f1pdHAue5oySXHqGOe7kOLFITCQfl7y8VlP++63BK+PxtXl
-	 5V0NHMwlzzvPCImFc3xPNPzyWDo5Y0jy0TpCl1Z967tKZbATlwQeySX3V0FvVRxcrneqS
-	 pS0DPtIJnr2tpTyf1ZABuYjKeSfwy8uY8X4jm0AjDHhRU1qmQARwYIQwQK/d4VtQ4nw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1794784936;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.173
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796254975;
+	b=mktFsWig1rWa0Hx4WWxwlKxcwtGClXAsV83897QTRRFhgwM53rdTgFO+9Q2BmNSJchE3
+	 Jd4259J4Bw3C27wGKReFWRy6QajIzHbybkrHnCDKrP++6JSuCc+jFXD41oS7Emybw8hQS
+	 qeePCObyPvcKxCRbTtYpcGFCsGuQ0SqNQPf8GLq8XX5cT6G671IkbZsnGtwL+7cYEq/xO
+	 eie2Eu5AVTBv3GLLqR2BPvd/Etfc4YTy8rS3pJ1vyf1lva4PIKK8xyuDPTSbIV6rztxwk
+	 uQHIGws6+jae1e8sp4yNOkaCA9CUyRy2xvEfSvKBjbyeD0+yVVyED4SwyvBoqEU/iUg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796254975;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Erdyei72788KVv8pLaqul7iSgCQZTDqlNCfVWoF2cUc=;
-	b=qYw2LW2E+52cU6W/1CneWirDe2MPTeZzawO51rwH+y2wCnbPrZXmwbC6ZPktTkldcS5a
-	 cSVLkyGuJSuXWGinlu6iFPke94TOuKrJgEV/6Y+BbprLlNFCqOrZ3w3OTh6zehOpV2gDj
-	 4c7H9uPQUw5LcwLsRQi2oTMRm8qaqAut6dGXaH7wd6eRWzn7RYBDQTLa80frYoNVsaYIb
-	 p23KuEDNEs0sCNE7HGnsS443rBCw0YgRTEsUCZjFJ2+atrsNIgGlJ/4RBuohFW1hF/Ord
-	 mbm8fsmkucpBK2NvIIJY0HPhhv9LRS5bW8lCYoZxvCp4ER+F/pomo/2pSJ9pkametFQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=4NfHPeE8/oqmaTJjJouIKx9eXh50kfZQAe9In08lH8M=;
+	b=O8wI6RlN4AYaiUE7taazdjwKAUje2fXN6u8b3o9CsmMhpbqXAO2fKrEaIjM+azLdpy68
+	 whLWLIKSLr3C6sn2DIJiR+KIZTKcsz3Grt2jA2mLudIAGrtH+wj96xNuZc/0Pz05RcFz7
+	 P3d9WzXQdZ7Q/Azl6i54pE6ZCDrzjzmTD+Iq2jfB2aqr5VGKQdkFEwCNYzF2H30HIShfc
+	 1u7811qcvto0EvI2NoVodO3lSK+AdqFUUqb1+RXx5MdIY7V0Bk5VT2Q9K6NakyO0N0T5b
+	 3sDnFDtgtF+gL2mayOA4m+pktbDlCTl4wwLBkA9sGCX6Jy/eDbD6wZiErvUNT/S75Sw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LopHEaxb;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FPcnWWfp;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.173
+Received: from mail-yw1-f173.google.com (mail-yw1-f173.google.com [209.85.128.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B4AC606A33F
-	for <linux-embedded@vger.kernel.org>; Sun, 15 Nov 2026 23:22:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B4AC606A33F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64E8B606A322
+	for <linux-embedded@vger.kernel.org>; Wed,  2 Dec 2026 23:42:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64E8B606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LopHEaxb
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bb70074ab2so3653385e9.0
-        for <linux-embedded@vger.kernel.org>; Sun, 15 Nov 2026 15:22:16 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FPcnWWfp
+Received: by mail-yw1-f173.google.com with SMTP id 00721157ae682-8b4efdc8c20so83445017b3.1
+        for <linux-embedded@vger.kernel.org>; Wed, 02 Dec 2026 15:42:55 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796254974; cv=none;
+        d=google.com; s=arc-20260327;
+        b=EbWK7JmU6Zo9rLSLx5aKmgWZnAG1BtfmrDlNWxofKokuRcPkZl76TJvh/2/EawuOGK
+         7o3i5T3aK7BCta3y0nfJmeDd2NshQd1RDAbRGMMaxlNZF6ONC2oKzzP19NMT04GrBQ+F
+         GYmCwyGL8bl0WvLJQWD/f81Zo+XzLAfwD5OmUym3nMBipLuX3CD/RO9T4XFVIg/e4g/d
+         42QI1GC8e4j+KUXIuB+ZQ1wHo1sb2vFNqNsodFlpg0+zDkErB8xX8yxIvVFaCOpLYz3b
+         6zim4ejBu60brJZ4ti1Fu9KbiKfPhsgnX1ZousslWrvRhllcDzgryipUQcDA1hsm6Gb+
+         8HFQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=4NfHPeE8/oqmaTJjJouIKx9eXh50kfZQAe9In08lH8M=;
+        fh=91MEEa9/QJ/R3MYdNPA7HZUulpipspghgLGXKdzSzE0=;
+        b=TraAIHgB+oxnFXxTeb0yJ8wTLmqZBw2OdGl4T5EBEyF/ytRmZ0X7BAiFH/qA42jxIX
+         m1RPwS+y8LZoUS+bs4dm2DF2lfK4kg+OcOfAOb97YNH2BJw5n54tqj8bvqVmDhrcP7a8
+         W69BDlG2KhUs7MUUueQ7IlTVyPUZZfG18cZzqIxEZQgE++GVlqWh8YzCIp9S+auBMJYj
+         L+R4m7YxHUrbe2mXmTupibmXjc0IMgakwoRvrMkOio36ritxB2E/GanrDr32UdARXAcx
+         Dk5gQ+ArvdRKsvZzh2SdlH/8h6xx49kP7QlIduRKTNw550j88eS0DoVAm1MEtYM0X0nD
+         8Ytw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1794784935; x=1795389735; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1796254974; x=1796859774; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=Erdyei72788KVv8pLaqul7iSgCQZTDqlNCfVWoF2cUc=;
-        b=LopHEaxbU8qluG0bNr0X7YSDk+c0OsgMfGYigZ//YqyCiIDFOvvTCgvq4FYIvzWR5L
-         2WxbabMKUv2GXxZwVT777BbykE9Pt73WrQ3c8jH0H6c+Yk/nSQLHK/ROeiv3Tw72dKXm
-         8LOi/aISgXUGLQTrQ+bZsiW+vtc3Hlkwm+8czErJfQgaIxkrhqXzLcNubNchYhvq9ORX
-         7d32GFh8QvbGh3Tp662n1q2rwQFnjBYjEYczFxotThVDzUblLAEP6ycMVbZ8UwQTCNZ5
-         xI2aLRfs9lVYfboicZmB1tcl1R+v80EYEwjVpU7PH63NTXJXLv7CFu1m6U9UeZmjcqNe
-         gZsQ==
+        bh=4NfHPeE8/oqmaTJjJouIKx9eXh50kfZQAe9In08lH8M=;
+        b=FPcnWWfpnyMUaHm8yTpON/ErQysmQiwiX4TRZ+Q6e4zWoNe5f8sbb3vhqdby0ckuxg
+         beZUSUdapvPXyQYFN7BewvEFkBhX7+nXL0NP2BDucnUgGiqX9h0wzOLYKRV5976oZveW
+         gfOCj8uAZfMMWlXViWPc3OoHifsSqAf+1Vde98JXn406mUx0ozewbT25kfKMXvrbw9BZ
+         DgtiRoF0eoEaDtW/SZJyYA+iDWtPfgKWox+5oDGZzOc9MQOfjvHPtH8MjRXI7I1JkLax
+         aX7Wj+siJ6CkTAV+dY3oza6VeuJUjV8bVjmTIv2BGqJoaLv6uIX1iYtKHzB6NtatsGq6
+         +rOg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1794784935; x=1795389735;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1796254974; x=1796859774;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Erdyei72788KVv8pLaqul7iSgCQZTDqlNCfVWoF2cUc=;
-        b=kDrk5Yij093BNdwXZHYFs9VLTKPiUfzDZz64vc0lRBlTxW9YIWsaWRUUKP4gY9Ij5/
-         W4Wyt/l4cij5+k6+7u7pykzRMTudY+a1nW6QA52BipToIfXY9JTdH+6z6K5dZxx4onee
-         6w8RP7rjFzIKKNch6YmeNZ7VpLnnvzfu3KiVu9qlUbjSa0xhuo4itxuDtCjRSgaOiE+T
-         AMVmrh40+x4GSUYPY1Hz03CC+2ww1q4tUy+E5Pq/K2h79CI+SHu6OANDwELjgHJ3p9Tu
-         aZviDBTtJ8BCe7pVzDrgn1etghCaodEnNVJZYX469IqJ0Dnd3UEIm6imMa/mxOogG6Px
-         wd1A==
-X-Forwarded-Encrypted: i=1; AL+hErFyxYR73+Ww8ThLaAprQ1gaqvU1GiCcVyYpt1yzlw7jb7xmAYkCpj+EsGQv8G3uCHXjNi8lbKyZCh9GrAZQVA==@vger.kernel.org
-X-Gm-Message-State: APuU4Z+1cxoRYnDNg2ntPAx3xkj+oYWrbsEHHGl/UNC9xJbieH0D2eTf
-	s8Kuwjv9BLJs5VDSNcnRp2HLLoytIAt73mCXgui/GDT8Zf83eZ1+2JNt
-X-Gm-Gg: AYBFou2VdcwH6x4Fv9bcNpDnOlw0StB+GQ5rYYODwGmbweCDepQsJUiJ/y2UC/Yfi76
-	uAUquOhR8CxSPU9SwOTPcnJIGABUkh1lBvIhb5Oo36juP3v6E27rk/OYmvfiwKqPwsLu0+UOfbr
-	oT2wiL/lTd6s66P5DZ3pQcMtJf0VKSDxq+wPc8V0Fm0U4UmFeO0L/RjwR6tHNsYT2nwfL9KE8Vb
-	HyODbt/w3yafPgN+ankDfYoN2oy0F26JtAjLb7qdJzEd6QX/8GraOrfjhTYgewFGgisd22Pq8cE
-	v6IlAHIb1QI/rLengbTm9apOrstrAg/g6HFePSSyaOm2qL3YbdlWFTbtRoNeIxqRVVASG6CFjsX
-	IqBe2+J4Dr6l+ddkk0aZCjm9unmVwLYr4NLVMNuwtoHuPAvuJygWNLxESWGT/fosWenjzYrBHzi
-	8Uf1TsmTVLmnStOkHjw/sJazzrPiJwKoSQEUFYgJpUCnUX9ElG0bM7clxezqe6bnkWQqpe/VxAg
-	+2i8JCIjZapN+s30NebaH6fr0L8Q5Neu1P3ZOYT00iKe5vuUoAXVv78zCgiLH4ewWYHpO7advVS
-	mBM0Au39aVtqj3ZwiPair5ihZ3hQmJPIwLLn8M6TUmKLEPj+3PBInTM=
-X-Received: by 2002:a05:600c:3509:b0:4a1:dbdf:17a8 with SMTP id 5b1f17b1804b1-4bb559f2cc3mr183275325e9.2.1794784934909;
-        Sun, 15 Nov 2026 15:22:14 -0800 (PST)
-Received: from ingenieria31.oficinasStQ.local ([79.117.0.220])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb571f976esm127920955e9.3.2026.11.15.15.22.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 15 Nov 2026 15:22:14 -0800 (PST)
-From: =?UTF-8?q?M=C3=A0xim=20Pedraza=20Padilla?= <maximpedraza@gmail.com>
-To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Ard Biesheuvel <ardb@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Helge Deller <deller@gmx.de>,
-	Peter Jones <pjones@redhat.com>
-Cc: Francesco Valla <francesco@valla.it>,
-	Jani Nikula <jani.nikula@linux.intel.com>,
-	Mario Limonciello <mario.limonciello@amd.com>,
-	Javier Martinez Canillas <javierm@redhat.com>,
-	Jocelyn Falempe <jfalempe@redhat.com>,
-	Sam Ravnborg <sam@ravnborg.org>,
-	Ilias Apalodimas <ilias.apalodimas@linaro.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	dri-devel@lists.freedesktop.org,
-	linux-efi@vger.kernel.org,
-	linux-fbdev@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-embedded@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v7 6/6] drm/client: splash: pick the image source in one place
-Date: Mon, 16 Nov 2026 01:21:56 +0100
-Message-Id: <20261116002156.1027726-7-maximpedraza@gmail.com>
-X-Mailer: git-send-email 2.39.5
-In-Reply-To: <20261116002156.1027726-1-maximpedraza@gmail.com>
-References: <20261116002156.1027726-1-maximpedraza@gmail.com>
+        bh=4NfHPeE8/oqmaTJjJouIKx9eXh50kfZQAe9In08lH8M=;
+        b=H7AHAS+9Ojj1ROboeFMmbaNfAszzyw36anwzryA+bU/ZNVDPqBADUjrptuiFTfie6b
+         OvYV+tkPe8kDCNYR/rScvgfVDmml/2Qj1qG7HtS9avpdMYtQn3N2xhOFosgxwKYT57hp
+         8yPqN1wuLtySMRQ79YrU3Yyx8qjVvPzw93JNAobWHvowND+aFp8lbVpweGjupmCc30c9
+         ViJ/nyjHl9CNucXV0mMtiSr+XSXfOWHUKJ3MwnCwHK6vAYfMEay/YzMHePBXjiF2WYx5
+         FB9OLjiRPEYxwxWdM1YzJLCEWlYtXHYCGhA+/ohA6mInef04mxaEA+pGXP/L9gvzUh9G
+         aCaw==
+X-Gm-Message-State: APuU4Z/Mn9j4fAu3DpZIM+KQ9urHStRaZMSaOtcua/H/J0VySZDhO3kh
+	IPY5ltD5qtL1B9EMIsEEBFd3rNL1YNR4y9JC0ovp0FD0/fGkA90QSsKiIfUZWsInijJIvqiMnKN
+	X72YPd/t+gmkYfTELByYUs1iUYNHkb6aCHlHtQA==
+X-Gm-Gg: AZFdTZc8IZDaR/RiWVQdwGZ4E3I3AASQs7Ds/diAeYRaCEcCR1AI5qoeQY/VY2KZvyw
+	obzSPjWQ0Ivx2I5cLoJ8K9esRdWJIHGwO5MJNW9aM+ySopfo4Sy66y2fV405WPgNFbMEn+hRX6X
+	v1pZfUAPfDP9PPgt4n+mTw12+HbbL+df6Bdm+3iJ5B3VntLbVex1ZzbrC5InyMdcYUXFq/KBSZx
+	M6n3XcLyFLmu3p/R+7jB3YGoDBebjCpE9q+PrKJGeJwZDzGD5Qz/dY4spbnqCMElkJ427ai0fu8
+	5PgT2jgLfgrwEdwbRNQtQGZcvDB2368oEGQN/Q5V/H5FRSpK655tlQ5+bAEO01TBFCkrtf8D7+2
+	yrHgePbOfKjgOmXCxMD9mBNeVVBPQExFLDzLdIBW5q/Ln4oX6U4sVSGVqqy3yBBy9YdtXQjYhtf
+	jIdvNOdMq265qxyZ84JDYpKvfHJxawg+4rfLasHuJlGQJ3CL1b7dazQWMGXdEaZJe7HGJqJcSFv
+	JGUXog0FP/mT5GRe5R5bo6YKSznmJsvPVc6kujDU8rheWUhPxRSGqwDHyDZkSwIvPDxTSIz3ZGo
+	IVYU9A==
+X-Received: by 2002:a05:690c:3388:b0:8b0:a4c4:1b16 with SMTP id
+ 00721157ae682-8b520319531mr171179017b3.1.1796254974308; Wed, 02 Dec 2026
+ 15:42:54 -0800 (PST)
 X-Mailing-List: linux-embedded@vger.kernel.org
 List-Id: <linux-embedded.vger.kernel.org>
 List-Post: <mailto:linux-embedded@vger.kernel.org>
@@ -119,115 +106,121 @@ List-Unsubscribe: <mailto:linux-embedded+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-embedded+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+References: <CAJGKYO4BZQd9sCsgnrSJ-wG5aDjM2P5nXJOyhDn=nU1O3+2T8w@mail.gmail.com>
+In-Reply-To: <CAJGKYO4BZQd9sCsgnrSJ-wG5aDjM2P5nXJOyhDn=nU1O3+2T8w@mail.gmail.com>
+From: "Roberto A. Foglietta" <roberto.foglietta@gmail.com>
+Date: Thu, 3 Dec 2026 00:42:15 +0100
+X-Gm-Features: Aa3M54qdsOLQO3hs9_sJBq_HblQX_O11mvzGolA35vgHBKU9MzO_35zDnNOJiW4
+Message-ID: <CAJGKYO4YZFuG+FKEGHNNxW_ghafpibrNyzejK_HGS2SvbWt0qA@mail.gmail.com>
+Subject: Re: [PATCH] unseeded cnrg warning flooding dmesg fix, v2
+To: Embedded Linux mailing list <linux-embedded@vger.kernel.org>
+Cc: Sasha Levin <sashal@kernel.org>, Hardik Garg <hargar@linux.microsoft.com>, 
+	Vijayendra Suman <vijayendra.suman@oracle.com>, Jon Hunter <jonathanh@nvidia.com>, 
+	Ron Economos <re@w6rz.net>, Brett A C Sheffield <bacs@librecast.net>, 
+	Florian Fainelli <florian.fainelli@broadcom.com>, Mark Brown <broonie@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-The client chooses between two sources with a boolean: the BGRT if the
-firmware left one, otherwise the BMP loaded as firmware. A third one is
-coming, and with it an order of preference that a boolean cannot hold.
+On Tue, 12 May 2026 at 06:11, Roberto A. Foglietta
+<roberto.foglietta@gmail.com> wrote:
+>
+> Hi,
+>
+> A patch based on 5.15.202, in-line for comments + attachment as patch
+>
+> Public patch by url / commit for future reference:
+>
+> https://raw.githubusercontent.com/robang74/uchaosys/
+> 4ddd9859582441afe0faf43a227124d8cf579c5c/
+> cnfg/bothering-warn_unseeded_randomness-fix.patch
+>
 
-Name the source in use with an enum, picked once by
-drm_splash_pick_source(), and have drm_splash_image_load() switch on
-it. No functional change.
+PREMISE
 
-v7:
-- DRM_SPLASH_SRC_FW for DRM_SPLASH_SRC_BMP: the BGRT is a BMP too
+I took my time since I wrote this e-mail for two main reasons:
 
-Suggested-by: Thomas Zimmermann <tzimmermann@suse.de>
-Signed-off-by: Màxim Pedraza Padilla <maximpedraza@gmail.com>
----
- drivers/gpu/drm/clients/drm_splash.c | 46 ++++++++++++++++++++++------
- 1 file changed, 37 insertions(+), 9 deletions(-)
+1. I was working on the theoretical part for substantiating the idea
+behind uchaosys which is significantly different from what we have
+seen before in terms of jitter collection as source of noise because
+it includes a minimal Qemu VM machine and related system not for the
+sake of the "tiny size" but for isolation (aka 0=C2=B0K VM)  to falsificate
+(or to reach the limits) of the null-hypothesis (aka when the entropy
+isn't accessible or jittering not observable and the RNG collapses
+into a deterministic chaos).
 
-diff --git a/drivers/gpu/drm/clients/drm_splash.c b/drivers/gpu/drm/clients/drm_splash.c
-index d54cf628cf17..fbbdc034e417 100644
---- a/drivers/gpu/drm/clients/drm_splash.c
-+++ b/drivers/gpu/drm/clients/drm_splash.c
-@@ -39,6 +39,16 @@
-  * a static image.
-  */
- 
-+/*
-+ * Where the image comes from. drm_splash_pick_source() sets the order of
-+ * preference; NONE is zero, so that a new splash starts without a source.
-+ */
-+enum drm_splash_source {
-+	DRM_SPLASH_SRC_NONE,
-+	DRM_SPLASH_SRC_BGRT,
-+	DRM_SPLASH_SRC_FW,
-+};
-+
- struct drm_splash_scanout {
- 	int id;
- 	/* Modesets scanning this buffer out, by position in the list */
-@@ -91,7 +101,7 @@ struct drm_splash {
- 	const struct firmware *fw;
- 	void *map_data;
- 
--	bool use_bgrt;
-+	enum drm_splash_source src;
- };
- 
- static struct drm_splash *client_to_drm_splash(struct drm_client_dev *client)
-@@ -439,7 +449,7 @@ static int drm_splash_bmp_to_scanout(struct drm_splash *splash,
- 		return -EINVAL;
- 	}
- 
--	if (splash->use_bgrt) {
-+	if (splash->src == DRM_SPLASH_SRC_BGRT) {
- 		x_pad = efi_bgrt_image_offset_x();
- 		y_pad = efi_bgrt_image_offset_y();
- 
-@@ -509,13 +519,31 @@ static int drm_splash_bmp_to_scanout(struct drm_splash *splash,
- static int drm_splash_image_load(struct drm_splash *splash, const u8 **img_data,
- 				 size_t *img_data_len)
- {
--	if (splash->use_bgrt)
-+	switch (splash->src) {
-+	case DRM_SPLASH_SRC_BGRT:
- 		return drm_splash_bgrt_load(splash, img_data, img_data_len);
-+	case DRM_SPLASH_SRC_FW:
-+		return drm_splash_fw_load(splash, img_data, img_data_len);
-+	case DRM_SPLASH_SRC_NONE:
-+		break;
-+	}
- 
--	if (!IS_ENABLED(CONFIG_DRM_CLIENT_SPLASH_SRC_FW))
--		return -ENOENT;
-+	return -ENOENT;
-+}
-+
-+/*
-+ * Pick the one source the image will come from: the BGRT is whatever the
-+ * firmware shows, and the BMP loaded as firmware is the fallback. With
-+ * neither, only the background colour is drawn.
-+ */
-+static enum drm_splash_source drm_splash_pick_source(struct drm_splash *splash)
-+{
-+	if (drm_splash_bgrt_available(splash))
-+		return DRM_SPLASH_SRC_BGRT;
-+	if (IS_ENABLED(CONFIG_DRM_CLIENT_SPLASH_SRC_FW))
-+		return DRM_SPLASH_SRC_FW;
- 
--	return drm_splash_fw_load(splash, img_data, img_data_len);
-+	return DRM_SPLASH_SRC_NONE;
- }
- 
- /* At unregister, once nothing else can use the image */
-@@ -858,10 +886,10 @@ static void drm_splash_rebuild(struct drm_splash *splash)
- 
- 	if (!splash->source_picked) {
- 		splash->source_picked = true;
--		splash->use_bgrt = drm_splash_bgrt_available(splash);
-+		splash->src = drm_splash_pick_source(splash);
- 
--		/* If no other image has been loaded, try to load a BMP as firmware */
--		if (IS_ENABLED(CONFIG_DRM_CLIENT_SPLASH_SRC_FW) && !splash->use_bgrt) {
-+		/* The BMP loaded as firmware is the only source that arrives later */
-+		if (splash->src == DRM_SPLASH_SRC_FW) {
- 			ret = drm_splash_fw_request(splash);
- 			splash->fw_requested = !ret;
- 			if (ret)
--- 
-2.39.5
+2.In the meantime, I took my time to face the NIST Statistical Test
+Suite because I knew since my laboratory of physics that discrete FFT
+is a kind of beast, not so easy to tame (and to deal with). The
+preliminary test went very well (32GB+ two STS implementations, the
+one based on FFTw3 with a deviation marginally down the threshold,
+from the weakest engine of that family, the one that does a mixture in
+full 32-bit not in 64-bit) with the same code when I was writing the
+initial e-mail.
 
+3. I solved the problem of "even" multiplication constant that tables
+(read as a ring of bytes) were posing. Tables that have been
+introduced to work-around the limit of the "magic" constants that
+affect the old-but-gold Murmur3 hash (and family). Using tables to
+skip "magic constant" in order to provide an analytical proof of {
+uniformity, collisions, etc. } properties isn't very new (others
+people did, already). The novelty stays in using a buffer like a ring
+-- which introduces the even issue -- instead of a table of purposely
+generated constants (or alike) and if(even(const)) const ~=3D const has
+also skipped because it collides prematurely with others values.
+
+About point 3, we know that every "shortcut" we take (aka a ring made
+out of simplicity) costs an overhead in computation (the effort
+multiplicates and translates somewhere else). Usually, but not this
+time [1] and the code also shows that the idea of using even constants
+isn't a joke despite it can be presented like it would be a joke
+(after all, aslo SSHole for a short time was presented like a joke 'A'
+for 257 times). After all, I am writing in the right ML, just for fun,
+right?
+
+SHOW YOUR CODE
+
+After such a long premise, which introduced some code, I need to push
+for "the little I know and for the little I can understand" that a
+patch for early initialisation of the entropy pool to avoid warning
+printk/s and the bottleneck of initialisation (sub-systems that
+generates entropy by their activities need randomness for a secure
+initialisation and this is a kind of dilemma like who appears first
+between eggs or chickens).
+
+A patch for early initialisation has been provided by Jason A.
+Donenfeld in late 2022, based on trusted CPU -- Gosh, it is itchy
+pronouncing "trusted CPU" or "boot loader" because everyone wishing to
+control a system targets those two parts in their wet dreams. Nothing
+more than a "trust cpu" or a "trust boot" can hammer a system! --
+Anyway, if the CPU isn't "trustable" in that terms since 6.1 the early
+initialisation takes place [4], in a way or another.
+
+Despite this great effort and achievement, the itchy question of
+"entropy" isn't totally dismissed. Personally, I choose to work on
+5.15 because it is the major LTS release before the 6.1 in a way that
+I can test my results in a kernel that is widespread and potentially
+could be, for the law of the market utility, the one more keen to
+adopt unmerged patched or customisations (which aren't rare in
+embedded or industrial systems).
+
+Actually, the practical novelty is that uChaos RNG have a reasonable
+chance to pass also the official the NIST tests. There is also a good
+chance that the rework of the hash (already implemented and tested but
+not extensively, thus under #if 0 branch) which managed to beat
+RNG_test, NIST-based assess, NIST-based sts, can be seen as an
+even-safe cyclic-ring scrambling-constants hash, possibly murmur4, and
+receive a proof of valuable properties, maintaining the simplicity and
+the speed we love it has already.
+
+NOTES & REFERENCES
+
+In these notes, there aren't links, but references ;-)
+
+- [1] github.com/robang74/uchaosys/blob/v074/kdev/uchaos_dev.h#L268
+- [2] github.com/robang74/uchaosys/blob/v074/jokes/mm3h-some-interesting-pr=
+oprierties.png
+- [3] https://lkml.iu.edu/2209.3/03853.html
+- [4] https://git.zx2c4.com/linux-dev/commit/drivers/char/random.c?id=3Df62=
+384995e4cb7703e5295779c44135c5311770d
+
+Best regards, R-
